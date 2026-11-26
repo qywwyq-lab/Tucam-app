@@ -3,13 +3,13 @@
 % 以下日期/组号/时间仅为填写示例，必须改成实际寿命测量时序。
 % 不执行 clear/clc/close all；原始表、平均表和拟合结果保留在工作区。
 data_root = 'E:\data';
-date = '2026-11-06';
-first_group = 1;
-last_group = 33;
+date = '2026-11-25';
+first_group = 32;
+last_group = 53;
 run_step = 1;
 atom_index = 1;                  % 每组中第几张原子图
-times_ms = 0:100:1000;           % 每个参数点的实际等待时间，单位 ms
-repeats = 3;
+times_ms = 50:50:1100;           % 每个参数点的lifetime，单位 ms
+repeats = 1;
 repeat_order = 'point';          % point: 同一时间连拍；cycle: 完整时间扫描重复
 manual_exclude = [];            % 手动排除的组号；原值仍保留在 raw_data
 near_zero_fraction = 0.1;        % 小于同一时间点正值中位数的此比例时仅提示，不自动剔除
