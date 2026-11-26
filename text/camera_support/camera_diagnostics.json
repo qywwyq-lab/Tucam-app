@@ -1,0 +1,883 @@
+{
+  "timestamp": "2026-11-25T17:46:42.999348",
+  "information": {
+    "TUIDI_BUS": {
+      "value": 768,
+      "text": ""
+    },
+    "TUIDI_VENDOR": {
+      "value": 21587,
+      "text": ""
+    },
+    "TUIDI_PRODUCT": {
+      "value": 58404,
+      "text": ""
+    },
+    "TUIDI_VERSION_API": {
+      "value": 0,
+      "text": "2.0.8.0"
+    },
+    "TUIDI_VERSION_FRMW": {
+      "value": 0,
+      "text": "13042502141303250220"
+    },
+    "TUIDI_VERSION_FPGA": {
+      "error": "TUCAM_Dev_GetInfo: SDK status 0x80000312"
+    },
+    "TUIDI_VERSION_DRIVER": {
+      "error": "TUCAM_Dev_GetInfo: SDK status 0x80000312"
+    },
+    "TUIDI_TRANSFER_RATE": {
+      "value": 0,
+      "text": ""
+    },
+    "TUIDI_CAMERA_MODEL": {
+      "value": 0,
+      "text": "Aries 16 LT"
+    },
+    "TUIDI_CURRENT_WIDTH": {
+      "value": 200,
+      "text": ""
+    },
+    "TUIDI_CURRENT_HEIGHT": {
+      "value": 200,
+      "text": ""
+    },
+    "TUIDI_CAMERA_CHANNELS": {
+      "value": 1,
+      "text": ""
+    },
+    "TUIDI_BCDDEVICE": {
+      "value": 1,
+      "text": ""
+    },
+    "TUIDI_TEMPALARMFLAG": {
+      "value": 0,
+      "text": ""
+    },
+    "TUIDI_UTCTIME": {
+      "value": 0,
+      "text": ""
+    },
+    "TUIDI_LONGITUDE_LATITUDE": {
+      "value": 0,
+      "text": ""
+    },
+    "TUIDI_WORKING_TIME": {
+      "error": "TUCAM_Dev_GetInfo: SDK status 0x80000312"
+    },
+    "TUIDI_FAN_SPEED": {
+      "error": "TUCAM_Dev_GetInfo: SDK status 0x80000312"
+    },
+    "TUIDI_FPGA_TEMPERATURE": {
+      "value": 0,
+      "text": ""
+    },
+    "TUIDI_PCBA_TEMPERATURE": {
+      "value": 0,
+      "text": ""
+    },
+    "TUIDI_ENV_TEMPERATURE": {
+      "value": 0,
+      "text": ""
+    },
+    "TUIDI_DEVICE_ADDRESS": {
+      "value": 0,
+      "text": "\\\\?\\usb#vid_5453&pid_e424#7&2cd3b079&0&1#{a7f53412-4cfb-4bbf-b2c8-0653b7e53d51}"
+    },
+    "TUIDI_USB_PORT_ID": {
+      "value": 1,
+      "text": ""
+    },
+    "TUIDI_CONNECTSTATUS": {
+      "value": 0,
+      "text": ""
+    },
+    "TUIDI_TOTALBUFFRAMES": {
+      "value": 4,
+      "text": ""
+    },
+    "TUIDI_CURRENTBUFFRAMES": {
+      "value": 0,
+      "text": ""
+    },
+    "TUIDI_HDRRATIO": {
+      "value": 75,
+      "text": ""
+    },
+    "TUIDI_HDRKHVALUE": {
+      "value": 57,
+      "text": ""
+    },
+    "TUIDI_ZEROTEMPERATURE_VALUE": {
+      "value": 500,
+      "text": ""
+    },
+    "TUIDI_VALID_FRAMEBIT": {
+      "value": 16,
+      "text": ""
+    },
+    "TUIDI_CONFIG_HDR_HIGH_GAIN_K": {
+      "value": 60,
+      "text": ""
+    },
+    "TUIDI_CONFIG_HDR_RATIO": {
+      "value": 75,
+      "text": ""
+    },
+    "TUIDI_CAMERA_PAYLOADSIZE": {
+      "value": 0,
+      "text": ""
+    },
+    "TUIDI_CAMERA_LOG": {
+      "value": 0,
+      "text": ""
+    }
+  },
+  "capabilities": {
+    "TUIDC_RESOLUTION": {
+      "id": 0,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 0,
+      "default": 0,
+      "step": 1,
+      "value": 0,
+      "text": "800x600",
+      "options": [
+        {
+          "value": 0,
+          "text": "800x600"
+        }
+      ]
+    },
+    "TUIDC_PIXELCLOCK": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_BITOFDEPTH": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ATEXPOSURE": {
+      "id": 3,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 2,
+      "default": 0,
+      "step": 1,
+      "value": 0,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_HORIZONTAL": {
+      "id": 4,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "step": 1,
+      "value": 0,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_VERTICAL": {
+      "id": 5,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "step": 1,
+      "value": 0,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_ATWBALANCE": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_FAN_GEAR": {
+      "id": 7,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 3,
+      "default": 1,
+      "step": 1,
+      "value": 1,
+      "text": "Medium",
+      "options": [
+        {
+          "value": 0,
+          "text": "High"
+        },
+        {
+          "value": 1,
+          "text": "Medium"
+        },
+        {
+          "value": 2,
+          "text": "Low"
+        },
+        {
+          "value": 3,
+          "text": "Off(Water Cooling)"
+        }
+      ]
+    },
+    "TUIDC_ATLEVELS": {
+      "id": 8,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 3,
+      "default": 0,
+      "step": 1,
+      "value": 0,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_SHIFT": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_HISTC": {
+      "id": 10,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "step": 1,
+      "value": 0,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_CHANNELS": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENHANCE": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_DFTCORRECTION": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLEDENOISE": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_FLTCORRECTION": {
+      "id": 15,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 3,
+      "default": 0,
+      "step": 1,
+      "value": 0,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_RESTARTLONGTM": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_DATAFORMAT": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_DRCORRECTION": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_VERCORRECTION": {
+      "id": 19,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 1,
+      "default": 1,
+      "step": 1,
+      "value": 1,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_MONOCHROME": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_BLACKBALANCE": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_IMGMODESELECT": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_CAM_MULTIPLE": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLEPOWEEFREQUENCY": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ROTATE_R90": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ROTATE_L90": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_NEGATIVE": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_HDR": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLEIMGPRO": {
+      "id": 29,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 255,
+      "default": 14,
+      "step": 1,
+      "value": 14,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_ENABLELED": {
+      "id": 30,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 1,
+      "default": 1,
+      "step": 1,
+      "value": 1,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_ENABLETIMESTAMP": {
+      "id": 31,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "step": 0,
+      "value": 0,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_ENABLEBLACKLEVEL": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ATFOCUS": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ATFOCUS_STATUS": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_PGAGAIN": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ATEXPOSURE_MODE": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_BINNING_SUM": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_BINNING_AVG": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_FOCUS_C_MOUNT": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLEPI": {
+      "id": 40,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "step": 1,
+      "value": 0,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_ATEXPOSURE_STATUS": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ATWBALANCE_STATUS": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_TESTIMGMODE": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_PGAHIGH": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_PGALOW": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_PIXCLK1_EN": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_PIXCLK2_EN": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ATLEVELGEAR": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLEDSNU": {
+      "id": 50,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 1,
+      "default": 1,
+      "step": 1,
+      "value": 1,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_ENABLEOVERLAP": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_CAMSTATE": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLETRIOUT": {
+      "id": 53,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "step": 1,
+      "value": 0,
+      "text": null,
+      "options": []
+    },
+    "TUIDC_ROLLINGSCANMODE": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ROLLINGSCANLTD": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ROLLINGSCANSLIT": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ROLLINGSCANDIR": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ROLLINGSCANRESET": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLETEC": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLEBLC": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLETHROUGHFOG": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLEGAMMA": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLEFILTER": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLEHLC": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ENABLEISP": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_BUFFERHEIGHT": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_VISIBILITY": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_SHUTTER": {
+      "id": 70,
+      "supported": true,
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "step": 1,
+      "value": 1,
+      "text": "Global Reset",
+      "options": [
+        {
+          "value": 0,
+          "text": "Rolling"
+        },
+        {
+          "value": 1,
+          "text": "Global Reset"
+        }
+      ]
+    },
+    "TUIDC_SIGNALFILTER": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDC_ATEXPOSURE_TYPE": {
+      "supported": false,
+      "error": "TUCAM_Capa_GetAttr: SDK status 0x80000312"
+    }
+  },
+  "properties": {
+    "TUIDP_GLOBALGAIN": {
+      "id": 0,
+      "supported": true,
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "default": 0.0,
+      "step": 1.0,
+      "value": 0.0,
+      "text": "HDR",
+      "options": [
+        {
+          "value": 0.0,
+          "text": "HDR"
+        },
+        {
+          "value": 1.0,
+          "text": "High Gain"
+        },
+        {
+          "value": 2.0,
+          "text": "Low Gain"
+        },
+        {
+          "value": 3.0,
+          "text": "Low Noise"
+        }
+      ]
+    },
+    "TUIDP_EXPOSURETM": {
+      "id": 1,
+      "supported": true,
+      "minimum": 0.026693602693602693,
+      "maximum": 60000.011582491585,
+      "default": 10.01010101010101,
+      "step": 0.026693602693602693,
+      "value": 17.003824915824914,
+      "text": null,
+      "options": []
+    },
+    "TUIDP_BRIGHTNESS": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_BLACKLEVEL": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_TEMPERATURE": {
+      "id": 4,
+      "supported": true,
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 200.0,
+      "step": 1.0,
+      "value": -10.0,
+      "text": null,
+      "options": []
+    },
+    "TUIDP_SHARPNESS": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_NOISELEVEL": {
+      "id": 6,
+      "supported": true,
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "default": 2.0,
+      "step": 1.0,
+      "value": 2.0,
+      "text": null,
+      "options": []
+    },
+    "TUIDP_HDR_KVALUE": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_GAMMA": {
+      "id": 8,
+      "supported": true,
+      "minimum": 1.0,
+      "maximum": 255.0,
+      "default": 100.0,
+      "step": 1.0,
+      "value": 100.0,
+      "text": null,
+      "options": []
+    },
+    "TUIDP_CONTRAST": {
+      "id": 9,
+      "supported": true,
+      "minimum": 0.0,
+      "maximum": 255.0,
+      "default": 128.0,
+      "step": 1.0,
+      "value": 128.0,
+      "text": null,
+      "options": []
+    },
+    "TUIDP_LFTLEVELS": {
+      "id": 10,
+      "supported": true,
+      "minimum": 0.0,
+      "maximum": 65534.0,
+      "default": 0.0,
+      "step": 1.0,
+      "value": 0.0,
+      "text": null,
+      "options": []
+    },
+    "TUIDP_RGTLEVELS": {
+      "id": 11,
+      "supported": true,
+      "minimum": 1.0,
+      "maximum": 65535.0,
+      "default": 65535.0,
+      "step": 1.0,
+      "value": 4095.0,
+      "text": null,
+      "options": []
+    },
+    "TUIDP_CHNLGAIN": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_SATURATION": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_CLRTEMPERATURE": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_CLRMATRIX": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_DPCLEVEL": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_BLACKLEVELHG": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_BLACKLEVELLG": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_POWEEFREQUENCY": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_HUE": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_LIGHT": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_ENHANCE_STRENGTH": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_NOISELEVEL_3D": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_FOCUS_POSITION": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_FRAME_RATE": {
+      "id": 25,
+      "supported": true,
+      "minimum": 0.0,
+      "maximum": 65535.0,
+      "default": 0.0,
+      "step": 1.0,
+      "value": 175.0800018310547,
+      "text": null,
+      "options": []
+    },
+    "TUIDP_START_TIME": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_FRAME_NUMBER": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_INTERVAL_TIME": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_GPS_APPLY": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_AMB_TEMPERATURE": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_AMB_HUMIDITY": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_AUTO_CTRLTEMP": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_AVERAGEGRAY": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_AVERAGEGRAYTHD": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_ENHANCETHD": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_ENHANCEPARA": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_EXPOSUREMAX": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_EXPOSUREMIN": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_GAINMAX": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_GAINMIN": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_THROUGHFOGPARA": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    },
+    "TUIDP_ATLEVEL_PERCENTAGE": {
+      "id": 42,
+      "supported": true,
+      "minimum": 0.0,
+      "maximum": 4990.0,
+      "default": 10.0,
+      "step": 10.0,
+      "value": 10.0,
+      "text": null,
+      "options": []
+    },
+    "TUIDP_TEMPERATURE_TARGET": {
+      "id": 43,
+      "supported": true,
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 200.0,
+      "step": 1.0,
+      "value": 400.0,
+      "text": null,
+      "options": []
+    },
+    "TUIDP_PIXELRATIO": {
+      "supported": false,
+      "error": "TUCAM_Prop_GetAttr: SDK status 0x80000312"
+    }
+  },
+  "frame": {
+    "usHeader": 1024,
+    "usOffset": 1024,
+    "usWidth": 200,
+    "usHeight": 200,
+    "uiWidthStep": 400,
+    "ucDepth": 2,
+    "ucFormat": 2,
+    "ucChannels": 1,
+    "ucElemBytes": 2,
+    "ucFormatGet": 16,
+    "uiIndex": 0,
+    "uiImgSize": 80000,
+    "uiHstSize": 1048576,
+    "pixel_type": "CV_16U",
+    "container_bits_per_channel": 16,
+    "verification_state": "allocated_layout_only",
+    "scientific_raw_16bit": true
+  },
+  "sdk_wrapper": "Checked Enum/int/HRESULT status; legacy TUCam.py",
+  "roi": {
+    "bEnable": 1,
+    "nHOffset": 228,
+    "nVOffset": 148,
+    "nWidth": 200,
+    "nHeight": 200
+  },
+  "trigger": {
+    "nTgrMode": 1,
+    "nExpMode": 0,
+    "nEdgeMode": 1,
+    "nDelayTm": 0,
+    "nFrames": 1,
+    "nBufFrames": 1
+  },
+  "temperature": {
+    "supported": true,
+    "current_C": -10.0,
+    "target_C": -10.0,
+    "target_code": 400.0,
+    "zero_code": 500,
+    "code_per_C": 10.0,
+    "minimum_C": -50.0,
+    "maximum_C": 50.0
+  }
+}

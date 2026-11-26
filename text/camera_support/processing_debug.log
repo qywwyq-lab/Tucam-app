@@ -1,0 +1,45 @@
+
+[2026-10-21 11:27:18] cwd=C:\Users\USTC
+raw=E:\Data\original\2026-10-21\47
+process=E:\Data\processdata\2026-10-21\47
+OD=D:\Tucam\Tucam app\text\camera_support\+tucam_app\opticalDensity.m
+FR=D:\Tucam\Tucam app\text\camera_support\+tucam_app\fringeReduction.m
+Core=D:\Tucam\Tucam app\text\camera_support\+tucam_app\absorptionCore.m
+错误使用 TUcamera/pollArduinoCallback
+保存帧数 42，预期 22；跳过OD。
+
+出错 TUcamera>@(~,~)app.pollArduinoCallback() (第 860 行)
+                            'TimerFcn', @(~,~) app.pollArduinoCallback());
+
+出错 timer/timercb (第 90 行)
+                feval(val{1}, obj, eventStruct, val{2:end});
+
+[2026-10-21 19:37:51] cwd=C:\Users\USTC
+raw=E:\Data\original\2026-10-21\279
+process=E:\Data\processdata\2026-10-21\279
+OD=D:\Tucam\Tucam app\text\camera_support\+tucam_app\opticalDensity.m
+FR=D:\Tucam\Tucam app\text\camera_support\+tucam_app\fringeReduction.m
+Core=D:\Tucam\Tucam app\text\camera_support\+tucam_app\absorptionCore.m
+错误使用 TUcamera/pollArduinoCallback
+保存帧数 35，预期 42；跳过OD。
+
+出错 TUcamera>@(~,~)app.pollArduinoCallback() (第 860 行)
+                            'TimerFcn', @(~,~) app.pollArduinoCallback());
+
+出错 timer/timercb (第 90 行)
+                feval(val{1}, obj, eventStruct, val{2:end});
+
+[2026-10-21 23:04:41] cwd=C:\Users\USTC
+raw=E:\Data\original\2026-10-21\568
+process=E:\Data\processdata\2026-10-21\568
+OD=D:\Tucam\Tucam app\text\camera_support\+tucam_app\opticalDensity.m
+FR=D:\Tucam\Tucam app\text\camera_support\+tucam_app\fringeReduction.m
+Core=D:\Tucam\Tucam app\text\camera_support\+tucam_app\absorptionCore.m
+错误使用 TUcamera/pollArduinoCallback
+保存帧数 50，预期 42；跳过OD。
+
+出错 TUcamera>@(~,~)app.pollArduinoCallback() (第 977 行)
+                            'TimerFcn', @(~,~) app.pollArduinoCallback());
+
+出错 timer/timercb (第 90 行)
+                feval(val{1}, obj, eventStruct, val{2:end});

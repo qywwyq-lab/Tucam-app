@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "id": "blank-20261106-465-474-legacy-fr-roi90-120",
+  "algorithm": "legacy-fr-global-bg-residual-v1",
+  "createdDate": "2026-11-09",
+  "userConfirmedOnlyAtomLoadingChanged": true,
+  "sourceDate": "2026-11-06",
+  "sourceGroups": [
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474
+  ],
+  "sourceCount": 10,
+  "meanResidualOD": 0.004516466653022183,
+  "residualShotSDOD": 0.0013649386581710457,
+  "residualMeanSEOD": 0.00043163150262345016,
+  "conditions": {
+    "atomCount": 1,
+    "lightCount": 40,
+    "imageShape": [
+      200,
+      200
+    ],
+    "atomROI": [
+      90,
+      120,
+      90,
+      120
+    ],
+    "roiPixelCount": 961,
+    "modeValue": 0,
+    "modeLabel": "HDR",
+    "shutterValue": 1,
+    "shutterLabel": "Global Reset",
+    "autoExposureValue": 0,
+    "actualExposureMS": 17.003824915824914,
+    "exposureToleranceMS": 0.03,
+    "targetTemperatureC": -10,
+    "targetTemperatureToleranceC": 0.1,
+    "currentTemperatureToleranceC": 1,
+    "hardwareROI": {
+      "bEnable": 1,
+      "nHOffset": 360,
+      "nVOffset": 300,
+      "nWidth": 200,
+      "nHeight": 200
+    },
+    "atomToProbeMS": 299.9949999999999,
+    "probeToProbeMS": 49.998999999999796,
+    "probeToDarkMS": 99.9980000000005,
+    "intervalToleranceMS": 5,
+    "probeROIMedianADUMin": 6649.6,
+    "probeROIMedianADUMax": 10432.8,
+    "fringeMethod": "legacy",
+    "processingMethod": "legacy-log-reference",
+    "normalizePower": false,
+    "minSignalADU": 1,
+    "darkSigmaFactor": 3,
+    "fitMinProbeADU": 500
+  },
+  "modelSources": [
+    {
+      "functionName": "tucam_app.absorptionCore",
+      "sha256": "0F2012C8B60ED635CDD4E0ACB6CD13F2F2C86AF14E31892E66EFCA4D975E229E"
+    },
+    {
+      "functionName": "tucam_app.legacyFringe",
+      "sha256": "C903B81FEB7C5746D3EE26F15645806A05B15979D5C38B53C9AACF344E1E15A0"
+    },
+    {
+      "functionName": "tucam_app.options",
+      "sha256": "B0119849E5FE6D48FAC6E15C69225BE231D9AC004EDE17A22949C4EF9CA10DA9"
+    },
+    {
+      "functionName": "tucam_app.fringeReduction",
+      "sha256": "C74653D426846610E1F7712EFBECEA2DB1D458999A94FED9FE400AE271A2D24A"
+    },
+    {
+      "functionName": "tucam_app.opticalDensity",
+      "sha256": "B0F6517DB05E08ACE15EB6E784C6546E403FA887F3EC15A766A2E83A2B5CB7B9"
+    },
+    {
+      "functionName": "tucam_app.processSavedSequence",
+      "sha256": "5F837C412F40DF748A124F95746A76FA3F409EE51B2B3BB9CC57514EF68A2ABF"
+    },
+    {
+      "functionName": "tucam_app.calibrateAtomNumber",
+      "sha256": "8CB45DCA42D71AB764BAE37940485AEF0AE132FE767C931061422C99D821C93D"
+    }
+  ],
+  "sources": [
+    {
+      "date": "2026-11-06",
+      "group": 465,
+      "qualityFile": "E:/data/processdata/2026-11-06/465/OD_quality_1.mat",
+      "qualitySHA256": "2B5285CB21FFC863A87DF149C323F0797BCF47E72AB8E18D62AD9F6F3EAAB921",
+      "captureMetadataFile": "E:/data/original/2026-11-06/465/capture_metadata.json",
+      "captureMetadataSHA256": "959B19DF336D630D56976AB94F0F726CA9652437B703018161889EE852E4F887",
+      "residualROIMinusBackgroundOD": 0.005731861490158818
+    },
+    {
+      "date": "2026-11-06",
+      "group": 466,
+      "qualityFile": "E:/data/processdata/2026-11-06/466/OD_quality_1.mat",
+      "qualitySHA256": "7B1C78DF3660D672DCBBFE0A3780680B461289814DF842BDC0D4ADD9F6EA53DF",
+      "captureMetadataFile": "E:/data/original/2026-11-06/466/capture_metadata.json",
+      "captureMetadataSHA256": "0F7BD15C0606DAFD8C70DB2756AE73999BE2DD3A10A0C2E9623144CDFEE9F509",
+      "residualROIMinusBackgroundOD": 0.004738267539051717
+    },
+    {
+      "date": "2026-11-06",
+      "group": 467,
+      "qualityFile": "E:/data/processdata/2026-11-06/467/OD_quality_1.mat",
+      "qualitySHA256": "4EB99942F3091DE047BE4357F5346FF32A79B68C9D6DB46BB32054E77EC59278",
+      "captureMetadataFile": "E:/data/original/2026-11-06/467/capture_metadata.json",
+      "captureMetadataSHA256": "22447B8C5463B0506916D0683DFDFE1DF9B67B0C1557F941BE8FEDA85A9F1497",
+      "residualROIMinusBackgroundOD": 0.003279777209856661
+    },
+    {
+      "date": "2026-11-06",
+      "group": 468,
+      "qualityFile": "E:/data/processdata/2026-11-06/468/OD_quality_1.mat",
+      "qualitySHA256": "913F051B66DB27E901AF761AE2D9E767DFD2CC7E4078D9B6500BE180852F62A0",
+      "captureMetadataFile": "E:/data/original/2026-11-06/468/capture_metadata.json",
+      "captureMetadataSHA256": "9DEF85D7BAE3878A21477A1088C62BB2CB9D21BF96ACDD7344CB6479AE8F4129",
+      "residualROIMinusBackgroundOD": 0.006787843915569452
+    },
+    {
+      "date": "2026-11-06",
+      "group": 469,
+      "qualityFile": "E:/data/processdata/2026-11-06/469/OD_quality_1.mat",
+      "qualitySHA256": "842DE61712EE3D8367AA14E59638EB6B6772EBEFF7E4CC3267456B868423A873",
+      "captureMetadataFile": "E:/data/original/2026-11-06/469/capture_metadata.json",
+      "captureMetadataSHA256": "DD9DD19BC788E9980039ED8BE073B332D983B454EBBECF4572CCAD26327975F0",
+      "residualROIMinusBackgroundOD": 0.0032003249469018617
+    },
+    {
+      "date": "2026-11-06",
+      "group": 470,
+      "qualityFile": "E:/data/processdata/2026-11-06/470/OD_quality_1.mat",
+      "qualitySHA256": "55A709FD524B0BF1337A0C0FA03A492347FE59ED627ED8AF8D217B26FB628B6C",
+      "captureMetadataFile": "E:/data/original/2026-11-06/470/capture_metadata.json",
+      "captureMetadataSHA256": "97EDB05392C59F7892200DF88A38C0DE6CD5B7AF5639695916530EFB8F22DDDB",
+      "residualROIMinusBackgroundOD": 0.002415076929809163
+    },
+    {
+      "date": "2026-11-06",
+      "group": 471,
+      "qualityFile": "E:/data/processdata/2026-11-06/471/OD_quality_1.mat",
+      "qualitySHA256": "19E384DFB2CBEC52CF29916AC333A980137E56E2602F54C5E0EC086CBC5EE788",
+      "captureMetadataFile": "E:/data/original/2026-11-06/471/capture_metadata.json",
+      "captureMetadataSHA256": "CD99CC29DD46BA355400C2B4EE1176A18F382ECA06CEF49CB1ABBBF56E2B14E5",
+      "residualROIMinusBackgroundOD": 0.0037024900553613927
+    },
+    {
+      "date": "2026-11-06",
+      "group": 472,
+      "qualityFile": "E:/data/processdata/2026-11-06/472/OD_quality_1.mat",
+      "qualitySHA256": "A37FF2ABBDD4FDC3AE7EADDAE0F6F71610E2D687783D8CBE5C5CC5AEA6597AB4",
+      "captureMetadataFile": "E:/data/original/2026-11-06/472/capture_metadata.json",
+      "captureMetadataSHA256": "34F5954E9C9EF3ACC1B6D6B3DD561E611DC338AC8E9F86F4611AA14B9F3CB959",
+      "residualROIMinusBackgroundOD": 0.004709416714922478
+    },
+    {
+      "date": "2026-11-06",
+      "group": 473,
+      "qualityFile": "E:/data/processdata/2026-11-06/473/OD_quality_1.mat",
+      "qualitySHA256": "DBDC9E10445A09B7C53E273A4D99F007F47247D8A2D6A4A2A2B5321F993E25C4",
+      "captureMetadataFile": "E:/data/original/2026-11-06/473/capture_metadata.json",
+      "captureMetadataSHA256": "EF99676987E935D947853EED9688C8AD5E2F4374BEB249529115214028A4D75F",
+      "residualROIMinusBackgroundOD": 0.004811187238595004
+    },
+    {
+      "date": "2026-11-06",
+      "group": 474,
+      "qualityFile": "E:/data/processdata/2026-11-06/474/OD_quality_1.mat",
+      "qualitySHA256": "E9E14FD1CE05E5A98778B81DC78C61A1900770E033C03807089A3DF0C3C38DFF",
+      "captureMetadataFile": "E:/data/original/2026-11-06/474/capture_metadata.json",
+      "captureMetadataSHA256": "093A2C0945C5491541C45911710E4342E163AFE6E19FD1684EA712C6B147A477",
+      "residualROIMinusBackgroundOD": 0.005788420489995276
+    }
+  ],
+  "limitations": [
+    "Only the recorded acquisition settings can be matched automatically.",
+    "Disable and recalibrate after changing probe optics, power, frequency, polarization, or unrecorded timing.",
+    "Applies to FR direct integration only. No second background subtraction is applied to 2D Gaussian fit.",
+    "The calibration standard error is not the total atom-number measurement uncertainty."
+  ]
+}

@@ -1,0 +1,37 @@
+<?TUXML version="1.0" encoding="UTF-8"?>
+<Cam_Aries16LT Using="DftParameter">
+    <ParameterSets Name="DftParameter">
+        <Resolution>0</Resolution>
+        <PixelClock>0</PixelClock>
+        <BitOfDepth>16</BitOfDepth>
+        <GlobalGain>0</GlobalGain>
+        <ATExposure>0</ATExposure>
+        <FMExposure>0</FMExposure>
+        <LNExposure>637</LNExposure>
+        <FlatFieldCorrection>0</FlatFieldCorrection>
+        <DenoiseValue>2</DenoiseValue>
+        <DenoisePermission>0</DenoisePermission>
+        <Temperature>200</Temperature>
+        <FanMode>1</FanMode>
+        <TriggerOutput>0</TriggerOutput>
+        <ImageModeSelect>0</ImageModeSelect>
+        <ImageProcessEnable>14</ImageProcessEnable>
+        <ShutterMode>1</ShutterMode>
+        <Gamma>100</Gamma>
+        <Contrast>128</Contrast>
+        <LeftLevels>0</LeftLevels>
+        <RightLevels>65535</RightLevels>
+        <HistogramStatistic>0</HistogramStatistic>
+        <AutoLevels>0</AutoLevels>
+        <Horizontal>0</Horizontal>
+        <Vertical>0</Vertical>
+        <VerticalCorrection>1</VerticalCorrection>
+        <USBLed>1</USBLed>
+        <TimeStampEn>0</TimeStampEn>
+        <PIEnable>0</PIEnable>
+        <FrameRate>0</FrameRate>
+        <AtlevelGear>1</AtlevelGear>
+        <EnableDSNU>1</EnableDSNU>
+        <IgnorePercentage>10</IgnorePercentage>
+    </ParameterSets>
+</Cam_Aries16LT>

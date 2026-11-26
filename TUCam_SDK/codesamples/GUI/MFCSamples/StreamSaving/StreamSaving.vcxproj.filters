@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Module">
+      <UniqueIdentifier>{2d790fdb-8a4f-4d8f-b8c4-6329ed2ad228}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utils">
+      <UniqueIdentifier>{73beeb74-dce2-4268-85d2-3f149300a7c0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="StreamSaving.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StreamSavingDlg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\module\HelperCamera.h">
+      <Filter>Module</Filter>
+    </ClInclude>
+    <ClInclude Include="..\module\HelperDraw.h">
+      <Filter>Module</Filter>
+    </ClInclude>
+    <ClInclude Include="..\module\HelperImageSave.h">
+      <Filter>Module</Filter>
+    </ClInclude>
+    <ClInclude Include="..\module\HelperStreamSave.h">
+      <Filter>Module</Filter>
+    </ClInclude>
+    <ClInclude Include="..\module\HelperRam.h">
+      <Filter>Module</Filter>
+    </ClInclude>
+    <ClInclude Include="..\utils\DataBlock.hpp">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\utils\DataBlockNode.hpp">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\utils\DataBlockPool.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\utils\DataBlockRing.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\module\HelperQueue.h">
+      <Filter>Module</Filter>
+    </ClInclude>
+    <ClInclude Include="..\module\HelperFps.h">
+      <Filter>Module</Filter>
+    </ClInclude>
+    <ClInclude Include="PanelControl.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PanelDraw.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PanelSave.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="StreamSaving.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StreamSavingDlg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\module\HelperCamera.cpp">
+      <Filter>Module</Filter>
+    </ClCompile>
+    <ClCompile Include="..\module\HelperDraw.cpp">
+      <Filter>Module</Filter>
+    </ClCompile>
+    <ClCompile Include="..\module\HelperImageSave.cpp">
+      <Filter>Module</Filter>
+    </ClCompile>
+    <ClCompile Include="..\module\HelperStreamSave.cpp">
+      <Filter>Module</Filter>
+    </ClCompile>
+    <ClCompile Include="..\module\HelperRam.cpp">
+      <Filter>Module</Filter>
+    </ClCompile>
+    <ClCompile Include="..\utils\DataBlockPool.cpp">
+      <Filter>Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="..\utils\DataBlockRing.cpp">
+      <Filter>Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="..\module\HelperQueue.cpp">
+      <Filter>Module</Filter>
+    </ClCompile>
+    <ClCompile Include="..\module\HelperFps.cpp">
+      <Filter>Module</Filter>
+    </ClCompile>
+    <ClCompile Include="PanelControl.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PanelDraw.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PanelSave.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="StreamSaving.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\StreamSaving.rc2">
+      <Filter>Resource Files</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\StreamSaving.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
+</Project>

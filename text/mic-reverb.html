@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>麦克风实时混响</title>
+  <style>
+    :root {
+      --bg: #101414;
+      --panel: #1a2020;
+      --panel-2: #202827;
+      --line: #33413f;
+      --text: #edf4ef;
+      --muted: #9db0aa;
+      --accent: #7ed6b2;
+      --accent-2: #f0c36a;
+      --danger: #ff7f73;
+      --track: #2d3836;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .35);
+      color-scheme: dark;
+      font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 16% 18%, rgba(126, 214, 178, .18), transparent 27rem),
+        linear-gradient(135deg, #0f1514 0%, #17201f 44%, #211f18 100%);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 36px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 5vw, 56px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 820px;
+    }
+
+    .transport {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(126, 214, 178, .7);
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #0a1713;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .button.stop {
+      background: rgba(255, 127, 115, .12);
+      color: #ffd4cf;
+      border-color: rgba(255, 127, 115, .55);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--danger);
+      box-shadow: 0 0 0 5px rgba(255, 127, 115, .08);
+    }
+
+    .dot.live {
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(126, 214, 178, .1);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) 1fr;
+      gap: 16px;
+    }
+
+    section {
+      background: rgba(26, 32, 32, .88);
+      border: 1px solid rgba(255, 255, 255, .08);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .side,
+    .controls {
+      padding: 18px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .field label,
+    .control-row label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #151b1b;
+      color: var(--text);
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .presets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0 16px;
+    }
+
+    .preset {
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #151b1b;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .preset.active {
+      border-color: var(--accent);
+      color: #071310;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font-weight: 700;
+    }
+
+    .meter-wrap {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .meter {
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--track);
+      border: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    .meter-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--danger));
+      transition: width .06s linear;
+    }
+
+    .readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hint {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .control-row {
+      display: grid;
+      gap: 9px;
+      padding: 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .035);
+      border: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .value {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .toggle-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .toggle-line:first-of-type {
+      border-top: 0;
+    }
+
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      flex: 0 0 auto;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: var(--track);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      transition: .2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 2px;
+      top: 2px;
+      border-radius: 999px;
+      background: var(--muted);
+      transition: .2s;
+    }
+
+    .switch input:checked + .slider {
+      background: rgba(126, 214, 178, .22);
+      border-color: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+      background: var(--accent);
+    }
+
+    footer {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 860px) {
+      header,
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .transport {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .app {
+        width: min(100% - 20px, 1180px);
+        padding-top: 18px;
+      }
+
+      .grid,
+      .presets {
+        grid-template-columns: 1fr;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .status {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>麦克风实时混响</h1>
+        <p class="subtitle">本地 Web Audio 混响面板。点击启动后允许浏览器使用麦克风，建议戴耳机，避免扬声器回放造成啸叫。</p>
+      </div>
+      <div class="transport">
+        <button class="button primary" id="startBtn" type="button">启动混响</button>
+        <button class="button stop" id="stopBtn" type="button" disabled>停止</button>
+        <span class="status"><span class="dot" id="liveDot"></span><span id="statusText">未启动</span></span>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="section-head">
+          <h2>设备与预设</h2>
+          <button class="button" id="refreshBtn" type="button">刷新</button>
+        </div>
+        <div class="side">
+          <div class="field">
+            <label for="micSelect"><span>麦克风输入</span><span id="micCount">0 个设备</span></label>
+            <select id="micSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="outputSelect"><span>监听输出</span><span id="outputSupport">自动</span></label>
+            <select id="outputSelect"></select>
+          </div>
+
+          <div class="presets" id="presets"></div>
+
+          <div class="toggle-line">
+            <span>监听输出</span>
+            <label class="switch">
+              <input id="monitorToggle" type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-line">
+            <span>降噪门限</span>
+            <label class="switch">
+              <input id="gateToggle" type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="meter-wrap">
+            <label>输入电平</label>
+            <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+            <div class="readout">
+              <span id="levelText">-∞ dB</span>
+              <span id="latencyText">等待启动</span>
+            </div>
+          </div>
+
+          <p class="hint">如果没有声音，检查浏览器麦克风权限、Windows 输入设备，以及耳机/声卡输出。浏览器无法直接把效果写进 QQ 音乐的麦克风通道。</p>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>混响参数</h2>
+          <span class="status" id="presetName">Vocal Room</span>
+        </div>
+        <div class="controls">
+          <div class="grid" id="controls"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>提示：实时监听会有少量延迟。唱歌时建议使用有线耳机，并先把输出音量调低。</footer>
+  </div>
+
+  <script>
+    const controlsConfig = [
+      { id: "inputGain", label: "输入增益", min: 0, max: 2, step: 0.01, value: 1, unit: "x" },
+      { id: "outputGain", label: "输出增益", min: 0, max: 2, step: 0.01, value: 0.9, unit: "x" },
+      { id: "dry", label: "原声比例", min: 0, max: 1, step: 0.01, value: 0.72, unit: "%" },
+      { id: "wet", label: "混响比例", min: 0, max: 1, step: 0.01, value: 0.36, unit: "%" },
+      { id: "decay", label: "混响长度", min: 0.2, max: 8, step: 0.1, value: 2.4, unit: "s" },
+      { id: "preDelay", label: "预延迟", min: 0, max: 180, step: 1, value: 24, unit: "ms" },
+      { id: "diffusion", label: "扩散密度", min: 0.2, max: 1, step: 0.01, value: 0.72, unit: "%" },
+      { id: "width", label: "空间宽度", min: 0, max: 1, step: 0.01, value: 0.76, unit: "%" },
+      { id: "lowCut", label: "低切", min: 20, max: 420, step: 1, value: 90, unit: "Hz" },
+      { id: "highCut", label: "高切", min: 1200, max: 18000, step: 50, value: 7200, unit: "Hz" },
+      { id: "gate", label: "门限强度", min: 0, max: 0.08, step: 0.001, value: 0.018, unit: "" },
+      { id: "tone", label: "尾音亮度", min: 0.15, max: 1, step: 0.01, value: 0.58, unit: "%" }
+    ];
+
+    const presets = {
+      "Vocal Room": { dry: 0.74, wet: 0.34, decay: 2.2, preDelay: 22, diffusion: 0.68, width: 0.72, lowCut: 90, highCut: 7400, tone: 0.58, inputGain: 1, outputGain: 0.9, gate: 0.018 },
+      "Small Room": { dry: 0.82, wet: 0.24, decay: 1.1, preDelay: 10, diffusion: 0.55, width: 0.45, lowCut: 120, highCut: 9800, tone: 0.68, inputGain: 1, outputGain: 0.92, gate: 0.02 },
+      "Studio Plate": { dry: 0.68, wet: 0.42, decay: 2.9, preDelay: 36, diffusion: 0.86, width: 0.82, lowCut: 100, highCut: 8600, tone: 0.72, inputGain: 1, outputGain: 0.86, gate: 0.014 },
+      "Warm Hall": { dry: 0.62, wet: 0.48, decay: 4.4, preDelay: 54, diffusion: 0.9, width: 0.9, lowCut: 130, highCut: 5400, tone: 0.46, inputGain: 1, outputGain: 0.78, gate: 0.012 },
+      "Cathedral": { dry: 0.5, wet: 0.58, decay: 6.8, preDelay: 84, diffusion: 0.96, width: 1, lowCut: 150, highCut: 4200, tone: 0.34, inputGain: 0.95, outputGain: 0.72, gate: 0.012 },
+      "Dry Check": { dry: 1, wet: 0, decay: 0.8, preDelay: 0, diffusion: 0.3, width: 0.2, lowCut: 70, highCut: 12000, tone: 0.75, inputGain: 1, outputGain: 0.9, gate: 0.02 }
+    };
+
+    const state = {
+      audio: null,
+      stream: null,
+      source: null,
+      inputGain: null,
+      dryGain: null,
+      wetGain: null,
+      outputGain: null,
+      convolver: null,
+      preDelay: null,
+      lowCut: null,
+      highCut: null,
+      gate: null,
+      analyser: null,
+      meterRAF: 0,
+      mediaDestination: null,
+      outputElement: null,
+      monitorConnected: false,
+      activePreset: "Vocal Room",
+      params: Object.fromEntries(controlsConfig.map((control) => [control.id, control.value]))
+    };
+
+    const ui = {
+      startBtn: document.getElementById("startBtn"),
+      stopBtn: document.getElementById("stopBtn"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      micSelect: document.getElementById("micSelect"),
+      outputSelect: document.getElementById("outputSelect"),
+      controls: document.getElementById("controls"),
+      presets: document.getElementById("presets"),
+      statusText: document.getElementById("statusText"),
+      liveDot: document.getElementById("liveDot"),
+      meterFill: document.getElementById("meterFill"),
+      levelText: document.getElementById("levelText"),
+      latencyText: document.getElementById("latencyText"),
+      micCount: document.getElementById("micCount"),
+      outputSupport: document.getElementById("outputSupport"),
+      presetName: document.getElementById("presetName"),
+      monitorToggle: document.getElementById("monitorToggle"),
+      gateToggle: document.getElementById("gateToggle")
+    };
+
+    const sliders = new Map();
+
+    function formatValue(control, value) {
+      if (control.unit === "%") return `${Math.round(value * 100)}%`;
+      if (control.unit === "s") return `${value.toFixed(1)} s`;
+      if (control.unit === "ms") return `${Math.round(value)} ms`;
+      if (control.unit === "Hz") return value >= 1000 ? `${(value / 1000).toFixed(1)} kHz` : `${Math.round(value)} Hz`;
+      if (control.unit === "x") return `${value.toFixed(2)}x`;
+      return value.toFixed(3);
+    }
+
+    function setStatus(text, live = false) {
+      ui.statusText.textContent = text;
+      ui.liveDot.classList.toggle("live", live);
+    }
+
+    function renderControls() {
+      ui.controls.innerHTML = "";
+      controlsConfig.forEach((control) => {
+        const row = document.createElement("div");
+        row.className = "control-row";
+
+        const label = document.createElement("label");
+        label.setAttribute("for", control.id);
+
+        const name = document.createElement("span");
+        name.textContent = control.label;
+
+        const value = document.createElement("span");
+        value.className = "value";
+        value.textContent = formatValue(control, state.params[control.id]);
+
+        const input = document.createElement("input");
+        input.id = control.id;
+        input.type = "range";
+        input.min = control.min;
+        input.max = control.max;
+        input.step = control.step;
+        input.value = state.params[control.id];
+
+        input.addEventListener("input", () => {
+          state.params[control.id] = Number(input.value);
+          value.textContent = formatValue(control, state.params[control.id]);
+          state.activePreset = "Custom";
+          updatePresetDisplay();
+          applyParams(control.id);
+        });
+
+        label.append(name, value);
+        row.append(label, input);
+        ui.controls.append(row);
+        sliders.set(control.id, { input, value, control });
+      });
+    }
+
+    function renderPresets() {
+      ui.presets.innerHTML = "";
+      Object.keys(presets).forEach((name) => {
+        const button = document.createElement("button");
+        button.className = "preset";
+        button.type = "button";
+        button.textContent = name;
+        button.addEventListener("click", () => applyPreset(name));
+        ui.presets.append(button);
+      });
+      updatePresetDisplay();
+    }
+
+    function updatePresetDisplay() {
+      ui.presetName.textContent = state.activePreset;
+      [...ui.presets.children].forEach((button) => {
+        button.classList.toggle("active", button.textContent === state.activePreset);
+      });
+    }
+
+    function applyPreset(name) {
+      const preset = presets[name];
+      if (!preset) return;
+      Object.entries(preset).forEach(([key, value]) => {
+        state.params[key] = value;
+        const slider = sliders.get(key);
+        if (slider) {
+          slider.input.value = value;
+          slider.value.textContent = formatValue(slider.control, value);
+        }
+      });
+      state.activePreset = name;
+      updatePresetDisplay();
+      rebuildImpulse();
+      applyParams();
+    }
+
+    function makeImpulseResponse(audio) {
+      const rate = audio.sampleRate;
+      const decay = state.params.decay;
+      const length = Math.max(1, Math.floor(rate * decay));
+      const impulse = audio.createBuffer(2, length, rate);
+      const diffusion = state.params.diffusion;
+      const width = state.params.width;
+      const tone = state.params.tone;
+
+      for (let channel = 0; channel < 2; channel += 1) {
+        const data = impulse.getChannelData(channel);
+        let seed = channel ? 92821 : 39117;
+        for (let i = 0; i < length; i += 1) {
+          seed = (seed * 16807) % 2147483647;
+          const random = (seed / 2147483647) * 2 - 1;
+          const time = i / length;
+          const envelope = Math.pow(1 - time, 1.6 + (1 - tone) * 3.6);
+          const density = Math.min(1, (i / rate) * (16 + diffusion * 84));
+          const stereoOffset = channel ? 1 - width * 0.18 : 1 + width * 0.18;
+          data[i] = random * envelope * density * stereoOffset;
+        }
+      }
+
+      return impulse;
+    }
+
+    function rebuildImpulse() {
+      if (!state.audio || !state.convolver) return;
+      state.convolver.buffer = makeImpulseResponse(state.audio);
+    }
+
+    function applyParams(changedId) {
+      const p = state.params;
+      if (state.inputGain) state.inputGain.gain.setTargetAtTime(p.inputGain, state.audio.currentTime, 0.015);
+      if (state.dryGain) state.dryGain.gain.setTargetAtTime(p.dry, state.audio.currentTime, 0.015);
+      if (state.wetGain) state.wetGain.gain.setTargetAtTime(p.wet, state.audio.currentTime, 0.015);
+      if (state.outputGain) state.outputGain.gain.setTargetAtTime(p.outputGain, state.audio.currentTime, 0.015);
+      if (state.preDelay) state.preDelay.delayTime.setTargetAtTime(p.preDelay / 1000, state.audio.currentTime, 0.015);
+      if (state.lowCut) state.lowCut.frequency.setTargetAtTime(p.lowCut, state.audio.currentTime, 0.015);
+      if (state.highCut) state.highCut.frequency.setTargetAtTime(p.highCut, state.audio.currentTime, 0.015);
+      if (state.gate) {
+        state.gate.threshold.setTargetAtTime(ui.gateToggle.checked ? -52 + p.gate * 400 : -100, state.audio.currentTime, 0.015);
+        state.gate.ratio.setTargetAtTime(ui.gateToggle.checked ? 14 : 1, state.audio.currentTime, 0.015);
+      }
+      if (["decay", "diffusion", "width", "tone"].includes(changedId)) rebuildImpulse();
+      updateMonitorRouting();
+    }
+
+    async function refreshDevices() {
+      if (!navigator.mediaDevices?.enumerateDevices) {
+        ui.micSelect.innerHTML = `<option>当前浏览器不支持麦克风设备列表</option>`;
+        ui.outputSelect.innerHTML = `<option>默认输出</option>`;
+        return;
+      }
+
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const inputs = devices.filter((device) => device.kind === "audioinput");
+      const outputs = devices.filter((device) => device.kind === "audiooutput");
+
+      ui.micSelect.innerHTML = "";
+      inputs.forEach((device, index) => {
+        const option = document.createElement("option");
+        option.value = device.deviceId;
+        option.textContent = device.label || `麦克风 ${index + 1}`;
+        ui.micSelect.append(option);
+      });
+      if (!inputs.length) {
+        const option = document.createElement("option");
+        option.textContent = "未发现麦克风";
+        ui.micSelect.append(option);
+      }
+
+      ui.outputSelect.innerHTML = "";
+      const defaultOutput = document.createElement("option");
+      defaultOutput.value = "";
+      defaultOutput.textContent = "系统默认输出";
+      ui.outputSelect.append(defaultOutput);
+      outputs.forEach((device, index) => {
+        const option = document.createElement("option");
+        option.value = device.deviceId;
+        option.textContent = device.label || `输出设备 ${index + 1}`;
+        ui.outputSelect.append(option);
+      });
+
+      ui.micCount.textContent = `${inputs.length} 个设备`;
+      ui.outputSupport.textContent = HTMLMediaElement.prototype.setSinkId ? "可选" : "自动";
+    }
+
+    async function startAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!navigator.mediaDevices?.getUserMedia) {
+          throw new Error("当前浏览器不支持麦克风输入，请用新版 Chrome 或 Edge 打开本页面");
+        }
+        if (!AudioCtx) {
+          throw new Error("当前浏览器不支持 Web Audio 实时处理，请用新版 Chrome 或 Edge 打开本页面");
+        }
+
+        setStatus("正在请求麦克风权限...");
+        const constraints = {
+          audio: {
+            deviceId: ui.micSelect.value ? { exact: ui.micSelect.value } : undefined,
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false
+          }
+        };
+
+        state.stream = await navigator.mediaDevices.getUserMedia(constraints);
+        state.audio = new AudioCtx({ latencyHint: "interactive" });
+        await state.audio.resume();
+
+        state.source = state.audio.createMediaStreamSource(state.stream);
+        state.inputGain = state.audio.createGain();
+        state.dryGain = state.audio.createGain();
+        state.wetGain = state.audio.createGain();
+        state.outputGain = state.audio.createGain();
+        state.preDelay = state.audio.createDelay(0.25);
+        state.convolver = state.audio.createConvolver();
+        state.lowCut = state.audio.createBiquadFilter();
+        state.highCut = state.audio.createBiquadFilter();
+        state.gate = state.audio.createDynamicsCompressor();
+        state.analyser = state.audio.createAnalyser();
+        state.mediaDestination = state.audio.createMediaStreamDestination();
+        state.outputElement = new Audio();
+        state.outputElement.autoplay = true;
+        state.outputElement.playsInline = true;
+        state.outputElement.srcObject = state.mediaDestination.stream;
+
+        state.lowCut.type = "highpass";
+        state.highCut.type = "lowpass";
+        state.analyser.fftSize = 1024;
+        state.analyser.smoothingTimeConstant = 0.72;
+
+        state.source.connect(state.inputGain);
+        state.inputGain.connect(state.lowCut);
+        state.lowCut.connect(state.highCut);
+        state.highCut.connect(state.gate);
+        state.gate.connect(state.analyser);
+        state.gate.connect(state.dryGain);
+        state.gate.connect(state.preDelay);
+        state.preDelay.connect(state.convolver);
+        state.convolver.connect(state.wetGain);
+        state.dryGain.connect(state.outputGain);
+        state.wetGain.connect(state.outputGain);
+
+        rebuildImpulse();
+        applyParams();
+        await chooseOutputDevice();
+        updateMonitorRouting();
+        startMeter();
+        await refreshDevices();
+
+        ui.startBtn.disabled = true;
+        ui.stopBtn.disabled = false;
+        setStatus("混响运行中", true);
+        ui.latencyText.textContent = `约 ${Math.round((state.audio.baseLatency || 0.02) * 1000)} ms`;
+      } catch (error) {
+        stopAudio();
+        setStatus(error.name === "NotAllowedError" ? "麦克风权限被拒绝" : "启动失败");
+        alert(`无法启动麦克风：${error.message || error}`);
+      }
+    }
+
+    function updateMonitorRouting() {
+      if (!state.outputGain || !state.audio) return;
+      if (ui.monitorToggle.checked && !state.monitorConnected) {
+        state.outputGain.connect(state.mediaDestination);
+        state.monitorConnected = true;
+        state.outputElement?.play().catch(() => setStatus("监听被浏览器阻止，请重新点击启动"));
+      }
+      if (!ui.monitorToggle.checked && state.monitorConnected) {
+        state.outputGain.disconnect(state.mediaDestination);
+        state.monitorConnected = false;
+        state.outputElement?.pause();
+      }
+    }
+
+    async function chooseOutputDevice() {
+      if (!state.outputElement) return;
+      if (!HTMLMediaElement.prototype.setSinkId) return;
+      try {
+        await state.outputElement.setSinkId(ui.outputSelect.value || "");
+        if (ui.monitorToggle.checked) await state.outputElement.play();
+      } catch {
+        ui.outputSelect.value = "";
+      }
+    }
+
+    function stopAudio() {
+      cancelAnimationFrame(state.meterRAF);
+      if (state.stream) {
+        state.stream.getTracks().forEach((track) => track.stop());
+      }
+      if (state.audio) {
+        state.audio.close();
+      }
+      if (state.outputElement) {
+        state.outputElement.pause();
+        state.outputElement.srcObject = null;
+      }
+      Object.assign(state, {
+        audio: null,
+        stream: null,
+        source: null,
+        inputGain: null,
+        dryGain: null,
+        wetGain: null,
+        outputGain: null,
+        convolver: null,
+        preDelay: null,
+        lowCut: null,
+        highCut: null,
+        gate: null,
+        analyser: null,
+        mediaDestination: null,
+        outputElement: null,
+        monitorConnected: false
+      });
+      ui.startBtn.disabled = false;
+      ui.stopBtn.disabled = true;
+      ui.meterFill.style.width = "0%";
+      ui.levelText.textContent = "-∞ dB";
+      ui.latencyText.textContent = "等待启动";
+      setStatus("未启动", false);
+    }
+
+    function startMeter() {
+      const data = new Uint8Array(state.analyser.fftSize);
+      const tick = () => {
+        if (!state.analyser) return;
+        state.analyser.getByteTimeDomainData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i += 1) {
+          const sample = (data[i] - 128) / 128;
+          sum += sample * sample;
+        }
+        const rms = Math.sqrt(sum / data.length);
+        const db = rms > 0 ? 20 * Math.log10(rms) : -100;
+        const level = Math.min(100, Math.max(0, (db + 60) * 1.7));
+        ui.meterFill.style.width = `${level}%`;
+        ui.levelText.textContent = db < -90 ? "-∞ dB" : `${db.toFixed(1)} dB`;
+        state.meterRAF = requestAnimationFrame(tick);
+      };
+      tick();
+    }
+
+    ui.startBtn.addEventListener("click", startAudio);
+    ui.stopBtn.addEventListener("click", stopAudio);
+    ui.refreshBtn.addEventListener("click", refreshDevices);
+    ui.monitorToggle.addEventListener("change", updateMonitorRouting);
+    ui.gateToggle.addEventListener("change", () => applyParams());
+    ui.outputSelect.addEventListener("change", chooseOutputDevice);
+    ui.micSelect.addEventListener("change", () => {
+      if (state.audio) {
+        stopAudio();
+        setStatus("已切换输入，请重新启动");
+      }
+    });
+
+    if (navigator.mediaDevices) {
+      navigator.mediaDevices.addEventListener?.("devicechange", refreshDevices);
+    }
+
+    renderControls();
+    renderPresets();
+    applyPreset("Vocal Room");
+    refreshDevices().catch(() => setStatus("设备列表不可用"));
+  </script>
+</body>
+</html>
